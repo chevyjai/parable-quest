@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Parable Quest — The Parable of the Talents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Stats Bar -->
+  <div id="stats-bar" class="hidden">
+    <div class="stat"><span class="pixel-icon gold">&#9670;</span> <span id="stat-talents">5</span></div>
+    <div class="stat"><span class="pixel-icon faith">&#10010;</span> <span id="stat-faith">0</span></div>
+    <div class="stat"><span class="pixel-icon impact">&#9829;</span> <span id="stat-impact">0</span></div>
+  </div>
+
+  <!-- Location Bar -->
+  <div id="location-bar" class="hidden">
+    <span id="location-name">Master's Estate</span>
+  </div>
+
+  <!-- Game Canvas -->
+  <div id="canvas-wrapper">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- Dialogue Overlay -->
+  <div id="dialogue-overlay" class="hidden">
+    <div class="dialogue-box">
+      <div class="dialogue-name-tag"><span id="dialogue-name">Narrator</span></div>
+      <p id="dialogue-text"></p>
+      <span class="dialogue-indicator">&#9660; Z</span>
+    </div>
+  </div>
+
+  <!-- Choices Overlay -->
+  <div id="choices-overlay" class="hidden">
+    <div class="choices-box">
+      <div id="choices-list"></div>
+      <p class="choices-hint">&#9650;&#9660; to select &bull; Z to confirm</p>
+    </div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="mobile-controls" class="hidden">
+    <div class="dpad">
+      <button id="btn-up" class="dpad-btn up">&#9650;</button>
+      <button id="btn-left" class="dpad-btn left">&#9664;</button>
+      <button id="btn-right" class="dpad-btn right">&#9654;</button>
+      <button id="btn-down" class="dpad-btn down">&#9660;</button>
+    </div>
+    <div class="action-btns">
+      <button id="btn-action" class="action-btn">Z</button>
+      <button id="btn-choice-up" class="action-btn small">&#9650;</button>
+      <button id="btn-choice-down" class="action-btn small">&#9660;</button>
+    </div>
+  </div>
+
+  <!-- Ending Screen -->
+  <div id="ending-screen" class="screen hidden">
+    <div class="ending-content">
+      <div class="pixel-cross">&#10010;</div>
+      <h2 id="ending-title" class="ending-title"></h2>
+      <div class="pixel-divider"></div>
+      <div id="ending-stats" class="final-stats"></div>
+      <div class="ending-actions">
+        <button id="btn-reflect" class="pixel-btn" onclick="Engine.showReflection()">&#9733; REFLECT</button>
+        <button id="btn-restart" class="pixel-btn secondary" onclick="Engine.resetToTitle()">&#8634; PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reflection Screen -->
+  <div id="reflection-screen" class="screen hidden">
+    <div class="reflection-content">
+      <div class="pixel-cross">&#10010;</div>
+      <h2 class="reflection-title">REFLECTION</h2>
+      <div class="pixel-divider"></div>
+      <div class="scripture-box">
+        <p id="reflection-scripture" class="scripture"></p>
+      </div>
+      <p id="reflection-thought" class="thought"></p>
+      <button class="pixel-btn" onclick="Engine.resetToTitle()">&#8634; NEW JOURNEY</button>
+    </div>
+  </div>
+
+  <script src="maps.js"></script>
+  <script src="story.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
